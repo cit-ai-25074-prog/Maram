@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+
+struct Student {
+    string name;
+    int age;
+    float grades[3];
+    float average;
+};
+
+void calculateAverage(Student &s) {
+    s.average = (s.grades[0] + s.grades[1] + s.grades[2]) / 3;
+}
+
+void addStudent(Student students[], int &count) {
+    cout << "Enter name: ";
+    cin >> students[count].name;
+
+    cout << "Enter age: ";
+    cin >> students[count].age;
+
+    cout << "Enter 3 grades: ";
+    for (int i = 0; i < 3; i++) {
+        cin >> students[count].grades[i];
+    }
+
+    calculateAverage(students[count]);
+    count++;
+
+    cout << "Student added successfully!\n";
+}
+
+void displayStudents(Student students[], int count) {
+    for (int i = 0; i < count; i++) {
+        cout << "\nName: " << students[i].name;
+        cout << "\nAge: " << students[i].age;
+        cout << "\nAverage: " << students[i].average << endl;
+    }
+}
+
+void searchStudent(Student students[], int count) {
+    string name;
+    cout << "Enter name to search: ";
+    cin >> name;
+
+    for (int i = 0; i < count; i++) {
+        if (students[i].name == name) {
+            cout << "\nFound!\n";
+            cout << "Average: " << students[i].average << endl;
+            return;
+        }
+    }
+
+    cout << "Student not found.\n";
+}
+
+int main() {
+    Student students[100];
+    int count = 0;
+    int choice;
+
+    do {
+        cout << "\n1. Add Student";
+        cout << "\n2. Display Students";
+        cout << "\n3. Search Student";
+        cout << "\n4. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addStudent(students, count); break;
+            case 2: displayStudents(students, count); break;
+            case 3: searchStudent(students, count); break;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
